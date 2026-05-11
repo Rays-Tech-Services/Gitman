@@ -29,7 +29,7 @@ info()    { echo -e "${BLUE}${BOLD}info${RESET}  $1"; }
 success() { echo -e "${GREEN}${BOLD}success${RESET} $1"; }
 warn()    { echo -e "${YELLOW}${BOLD}warn${RESET}  $1"; }
 error()   { echo -e "${RED}${BOLD}error${RESET} $1"; exit 1; }
-ask()     { echo -ne "${YELLOW}${BOLD}query${RESET} $1 [y/N] "; read -r REPLY; }
+ask()     { echo -ne "${YELLOW}${BOLD}query${RESET} $1 [y/N] "; read -r REPLY < /dev/tty; }
 
 # ─────────────────────────────────────────────
 # OS DETECTION
@@ -181,7 +181,7 @@ do_install() {
     echo -e "  1) User-local ($HOME/.local/bin) - Recommended"
     echo -e "  2) System-wide (/usr/local/bin) - Requires sudo"
     echo -ne "${YELLOW}${BOLD}choice${RESET} [1/2]: "
-    read -r CHOICE
+    read -r CHOICE < /dev/tty
 
     if [[ "$CHOICE" == "2" ]]; then
         INSTALL_DIR="/usr/local/bin"
@@ -192,9 +192,26 @@ do_install() {
         mkdir -p "$INSTALL_DIR"
     fi
 
+    # Check if gitman.sh exists locally, if not, download it
+    if [[ ! -f "gitman.sh" ]]; then
+        info "gitman.sh not found locally. Downloading from GitHub..."
+        if command -v curl >/dev/null 2>&1; then
+            curl -fsSL https://raw.githubusercontent.com/Rays-Tech-Services/gitman/main/gitman.sh -o gitman.sh
+        elif command -v wget >/dev/null 2>&1; then
+            wget -q https://raw.githubusercontent.com/Rays-Tech-Services/gitman/main/gitman.sh -O gitman.sh
+        else
+            error "Neither curl nor wget found. Cannot download gitman.sh."
+        fi
+        CLEANUP_GITMAN=true
+    fi
+
     info "Copying gitman.sh to $INSTALL_DIR/$BINARY_NAME..."
     $SUDO cp gitman.sh "$INSTALL_DIR/$BINARY_NAME"
     $SUDO chmod +x "$INSTALL_DIR/$BINARY_NAME"
+
+    if [[ "$CLEANUP_GITMAN" == true ]]; then
+        rm gitman.sh
+    fi
 
     success "gitman has been installed to $INSTALL_DIR/$BINARY_NAME"
 
