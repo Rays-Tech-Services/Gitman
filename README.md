@@ -30,23 +30,25 @@ To use `gitman`, you'll need:
 
 ## 🚀 Installation
 
+The easiest way to install `gitman` is using the interactive installer:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/Rays-Tech-Services/gitman/main/install.sh | bash
+```
+
+Alternatively, you can install it manually:
+
 1.  **Clone the repository**:
     ```bash
     git clone https://github.com/Rays-Tech-Services/gitman.git
     cd gitman
     ```
 
-2.  **Make the script executable**:
+2.  **Run the local installer**:
     ```bash
-    chmod +x gitman.sh
+    chmod +x install.sh
+    ./install.sh
     ```
-
-3.  **Optional: Add to your PATH**:
-    ```bash
-    mkdir -p ~/.local/bin
-    ln -s $(pwd)/gitman.sh ~/.local/bin/gitman
-    ```
-    *(Ensure `~/.local/bin` is in your `$PATH`)*
 
 ## 🛠️ Getting Started
 
