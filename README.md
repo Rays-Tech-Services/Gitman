@@ -3,7 +3,7 @@
 `gitman` is a lightweight, interactive Terminal User Interface (TUI) for Git management, written in Bash using `whiptail`. It's designed to streamline common Git workflows like initializing repositories, managing multiple remotes, staging files, and creating pull requests across different Git servers (e.g., GitHub, Gitea).
 
 ![gitman menu](https://img.shields.io/badge/UI-whiptail-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-GPLv3-green)
 
 ## ✨ Features
 
@@ -32,7 +32,7 @@ To use `gitman`, you'll need:
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/yourusername/gitman.git
+    git clone https://github.com/Rays-Tech-Services/gitman.git
     cd gitman
     ```
 
